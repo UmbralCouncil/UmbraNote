@@ -133,6 +133,25 @@ export function App() {
     }
   }
 
+  async function deleteActiveNote() {
+    const note = active();
+    if (!note) return;
+    try {
+      if (!(await window.umbra.deleteNote(note.path))) return;
+      clearTimeout(autosave);
+      setActive(undefined);
+      setDraft("");
+      setTitle("");
+      setDirty(false);
+      setStatus("Note deleted");
+      setError("");
+      await refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+      setStatus("Delete failed");
+    }
+  }
+
   onMount(async () => {
     try {
       await refresh();
@@ -142,7 +161,15 @@ export function App() {
   });
 
   return (
-    <main class="app-shell" classList={{ "sidebar-collapsed": collapsed() }}>
+    <main class="window-shell">
+      <header class="window-titlebar">
+        <span>UMBRA NOTE</span>
+        <div class="window-controls">
+          <button aria-label="Maximize or restore window" title="Maximize / restore" onClick={() => void window.umbra.toggleMaximize()}>□</button>
+          <button class="window-close" aria-label="Close window" title="Close" onClick={() => void window.umbra.closeWindow()}>×</button>
+        </div>
+      </header>
+      <div class="app-shell" classList={{ "sidebar-collapsed": collapsed() }}>
       <aside class="sidebar">
         <header class="brand-row">
           <div class="brand-mark"><img src={noteIcon} alt="" /></div>
@@ -253,6 +280,7 @@ export function App() {
                   </span>
                 </div>
                 <button class="quiet" onClick={rename}>Rename</button>
+                <button class="quiet danger" onClick={() => void deleteActiveNote()}>Delete</button>
                 <button class="primary" onClick={() => void save()}>Save <kbd>Ctrl S</kbd></button>
               </header>
 
@@ -283,6 +311,7 @@ export function App() {
           )}
         </Show>
       </section>
+      </div>
     </main>
   );
 }

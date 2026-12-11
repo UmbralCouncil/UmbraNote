@@ -24,7 +24,13 @@ html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 button, input { font: inherit; }
 button { color: inherit; }
 
-.app-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); width: 100%; height: 100%; background: var(--canvas); }
+.window-shell { display: grid; grid-template-rows: 34px minmax(0, 1fr); width: 100%; height: 100%; background: var(--canvas); }
+.window-titlebar { -webkit-app-region: drag; display: flex; align-items: center; justify-content: space-between; padding-left: 13px; color: var(--dim); background: #0b090d; border-bottom: 1px solid var(--border); font-size: 9px; font-weight: 700; letter-spacing: .1em; user-select: none; }
+.window-controls { -webkit-app-region: no-drag; display: flex; align-self: stretch; }
+.window-controls button { width: 46px; color: var(--muted); background: transparent; border: 0; cursor: pointer; font-size: 17px; line-height: 1; }
+.window-controls button:hover { color: white; background: var(--raised); }
+.window-controls .window-close:hover { background: #a52b46; }
+.app-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); width: 100%; min-height: 0; background: var(--canvas); }
 .app-shell.sidebar-collapsed { grid-template-columns: 64px minmax(0, 1fr); }
 .sidebar { display: flex; min-width: 0; flex-direction: column; background: linear-gradient(180deg, #0d0a11, #0a090c 42%); border-right: 1px solid var(--border); }
 .brand-row { display: flex; align-items: center; gap: 11px; height: 76px; padding: 0 15px; }
@@ -46,6 +52,8 @@ button { color: inherit; }
 .primary:hover { filter: brightness(1.1); }
 .quiet { background: var(--raised); border-color: var(--border); }
 .quiet:hover { border-color: var(--accent); }
+.quiet.danger { color: #ff9bad; }
+.quiet.danger:hover { color: white; background: #7d2336; border-color: #b73d57; }
 .new-note { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; }
 .sidebar-collapsed .sidebar-controls { padding: 0 11px 15px; }
 .sidebar-collapsed .new-note { width: 42px; padding: 0; }

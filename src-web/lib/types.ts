@@ -15,6 +15,9 @@ export interface UmbraBridge {
   readNote(path: string): Promise<NoteFile>;
   saveNote(path: string, content: string): Promise<NoteSummary>;
   renameNote(path: string, title: string): Promise<NoteFile>;
+  deleteNote(path: string): Promise<boolean>;
+  closeWindow(): Promise<void>;
+  toggleMaximize(): Promise<boolean>;
 }
 
 declare global {

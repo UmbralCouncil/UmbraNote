@@ -155,6 +155,35 @@ ipcMain.handle("notes:rename", async (_event, rawPath: string, rawTitle: string)
   await writeTitle(newPath, title);
   return { ...(await summary(newPath)), content };
 });
+ipcMain.handle("notes:delete", async (_event, rawPath: string): Promise<boolean> => {
+  const path = safePath(rawPath);
+  const result = await dialog.showMessageBox({
+    type: "warning",
+    title: "Delete note",
+    message: `Delete “${await storedTitle(path)}”?`,
+    detail: "This permanently removes the Markdown file and cannot be undone.",
+    buttons: ["Cancel", "Delete"],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true,
+  });
+  if (result.response !== 1) return false;
+  await fs.unlink(path);
+  await fs.unlink(metadataPath(path)).catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== "ENOENT") throw error;
+  });
+  return true;
+});
+ipcMain.handle("window:close", (event) => {
+  BrowserWindow.fromWebContents(event.sender)?.close();
+});
+ipcMain.handle("window:toggle-maximize", (event): boolean => {
+  const window = BrowserWindow.fromWebContents(event.sender);
+  if (!window) return false;
+  if (window.isMaximized()) window.unmaximize();
+  else window.maximize();
+  return window.isMaximized();
+});
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -164,6 +193,7 @@ function createWindow(): void {
     minHeight: 560,
     backgroundColor: "#070707",
     title: "Umbra Note",
+    frame: false,
     icon: join(__dirname, "../assets/note.png"),
     webPreferences: {
       preload: join(__dirname, "preload.cjs"),

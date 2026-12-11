@@ -10,4 +10,7 @@ contextBridge.exposeInMainWorld("umbra", {
     ipcRenderer.invoke("notes:save", path, content),
   renameNote: (path: string, title: string): Promise<NoteFile> =>
     ipcRenderer.invoke("notes:rename", path, title),
+  deleteNote: (path: string): Promise<boolean> => ipcRenderer.invoke("notes:delete", path),
+  closeWindow: (): Promise<void> => ipcRenderer.invoke("window:close"),
+  toggleMaximize: (): Promise<boolean> => ipcRenderer.invoke("window:toggle-maximize"),
 });

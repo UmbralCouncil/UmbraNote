@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>Umbra Note</title><desc>A lavender crescent and folded notebook page on an Umbral dark tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="64" y1="48" x2="452" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#241931"/><stop offset="1" stop-color="#0c0a10"/></linearGradient>
+    <linearGradient id="moon" x1="100" y1="128" x2="264" y2="402" gradientUnits="userSpaceOnUse"><stop stop-color="#eee6ff"/><stop offset="1" stop-color="#b9a1ff"/></linearGradient>
+    <linearGradient id="paper" x1="260" y1="124" x2="408" y2="394" gradientUnits="userSpaceOnUse"><stop stop-color="#b99aff"/><stop offset="1" stop-color="#8051e7"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(361 130) rotate(128) scale(335)"><stop stop-color="#8b5cf6" stop-opacity=".17"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#tile)"/>
+  <rect x="17.5" y="17.5" width="477" height="477" rx="110.5" stroke="#534063" stroke-opacity=".7" stroke-width="3"/>
+  <rect x="24" y="24" width="464" height="464" rx="106" fill="url(#glow)"/>
+  <path d="M240 110C156 117 98 179 98 256s58 139 142 146v-42c-57-8-98-49-98-104s41-96 98-104v-42Z" fill="url(#moon)"/>
+  <path d="M178 190v111c0 29 18 48 49 48" stroke="url(#moon)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M267 128h85l46 48v202a13 13 0 0 1-13 13H267V128Z" fill="#8b5cf6" fill-opacity=".065" stroke="url(#paper)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M352 130v45h44" stroke="url(#paper)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M291 222h69M291 263h69M291 304h47" stroke="#c7b1ff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M365 72v17M356.5 80.5h17" stroke="#b9a1ff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+</svg>
